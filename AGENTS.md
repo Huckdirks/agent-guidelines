@@ -6,8 +6,8 @@ Apply these defaults to Rust work.
 Follow the user's instructions and more specific project guidance.
 
 Before writing or reviewing Rust documentation, or changing Rust code in a way that affects its documentation, read the Rust documentation guide.
-If these instructions are part of a project that includes `guides/rust-documentation.md` alongside them, use that copy.
-Otherwise, read `~/.config/agent-guidelines/guides/rust-documentation.md`.
+If these instructions are part of a project that includes `guides/rust/rust-documentation.md` alongside them, use that copy.
+Otherwise, read `~/.config/agent-guidelines/guides/rust/rust-documentation.md`.
 Read it once per task unless it changes.
 If it is unavailable, continue with the defaults below and mention the missing reference.
 Skip the reference for unrelated work.

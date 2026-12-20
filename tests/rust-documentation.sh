@@ -14,7 +14,7 @@ awk '
     in_block && /^```$/ { complete = 1; exit }
     in_block { print }
     END { if (!complete) exit 1 }
-' "$project/guides/rust-documentation.md" >"$test_crate/src/lib.rs" ||
+' "$project/guides/rust/rust-documentation.md" >"$test_crate/src/lib.rs" ||
     { printf '%s\n' 'Could not extract the Rust worked example.' >&2; exit 1; }
 
 cat >"$test_crate/Cargo.toml" <<'TOML'
