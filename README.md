@@ -1,0 +1,98 @@
+# Agent Guidelines
+
+Agent Guidelines gives developers and teams a shared set of instructions for
+coding agents.
+The first guide covers writing and reviewing Rust documentation, from crate
+landing pages to API contracts, safety requirements, and doctests.
+Use it as a reference yourself or give your agents the same defaults through
+[`AGENTS.md`](AGENTS.md).
+
+## Quick start
+
+You need Git to clone the repository and a POSIX shell with symlink support to
+run the installer on macOS or Linux.
+From your existing checkout, start at `./install.sh codex`.
+
+```sh
+git clone https://github.com/Huckdirks/agent-guidelines.git
+cd agent-guidelines
+./install.sh codex
+```
+
+The installer prints `Linked` followed by the path to the agent's instructions.
+For Codex with the default configuration, verify that the link resolves to the
+shared instructions from the checkout.
+
+```sh
+cmp AGENTS.md "$HOME/.codex/AGENTS.md" &&
+    printf '%s\n' 'Codex instructions match the checkout.'
+```
+
+Start a new session to use the instructions.
+The installer makes your checkout available at `~/.config/agent-guidelines`,
+creating a symlink if the checkout lives elsewhere.
+Keep the checkout in place so your agents can read both the shared instructions
+and the detailed guide.
+
+## Choose an agent
+
+| Agent | Install command | Default global instruction file |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/guides/agents-md) | `./install.sh codex` | `~/.codex/AGENTS.md` |
+| [Claude Code](https://code.claude.com/docs/en/memory) | `./install.sh claude` | `~/.claude/CLAUDE.md` |
+| [OpenCode](https://opencode.ai/docs/instructions) | `./install.sh opencode` | `~/.config/opencode/AGENTS.md` |
+| [Gemini CLI](https://geminicli.com/docs/cli/gemini-md/) | `./install.sh gemini` | `~/.gemini/GEMINI.md` |
+
+Run `./install.sh --all` to set up all four links.
+The scripts use `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, `XDG_CONFIG_HOME`, and
+`GEMINI_CLI_HOME` for custom destinations when set to absolute paths.
+Gemini CLI still expects the `.gemini` subdirectory under `GEMINI_CLI_HOME`.
+
+If an instruction file exists, the installer preserves it and reports the
+conflict with a nonzero exit status.
+With `--all`, it still tries the other agents.
+To use the guide alongside your existing instructions, copy the relevant
+section from `AGENTS.md` into that file.
+The detailed guide is available through the shared checkout path.
+
+### Use the guide in one project
+
+For agents that read project-level `AGENTS.md`, add the Rust documentation
+section to the project's own `AGENTS.md` and include
+`guides/rust-documentation.md` in that project.
+This setup works with [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions)
+and [Cursor](https://cursor.com/docs/rules#agentsmd).
+This also gives cloud sessions access to the guide when they can read the
+project checkout.
+
+### Remove the links
+
+```sh
+./uninstall.sh codex
+./uninstall.sh --all
+```
+
+Use the same destination settings you used for installation.
+The uninstaller removes agent instruction links that point to the shared
+`AGENTS.md` and keeps the shared checkout available.
+
+## Rust documentation
+
+The [Rust documentation style guide](guides/rust-documentation.md) starts with
+what callers need to use an API and what maintainers need to preserve it.
+It explains where to put examples, how to document failure behavior and unsafe
+obligations, and how to check doctests and rendered pages.
+The [worked example](guides/rust-documentation.md#worked-example) shows a small
+byte reader and verifies that a failed read leaves the unread input intact.
+
+## Contributing
+
+Open an issue or pull request with a specific documentation problem or example.
+Put short defaults in `AGENTS.md` and keep rationale and worked examples in
+`guides/`.
+When changing an install command, try it with a temporary home directory.
+When changing examples or links, check the example and its rendered page.
+
+## License
+
+Released under the [MIT License](LICENSE).
