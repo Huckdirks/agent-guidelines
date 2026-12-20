@@ -333,7 +333,8 @@ A simple getter can rely on the parent type's example.
 - Demonstrate a failure or boundary case if it changes how the API should be used.
 - Keep examples deterministic, small, and independent of the network, clock, machine, and test order when possible.
 - Prefer a complete program for crate onboarding and a focused snippet for an individual method.
-  Hide incidental setup with `# ` lines that rustdoc still compiles.
+  Start hidden setup lines with a hash followed by a space.
+  Rustdoc still compiles these lines.
   Never hide a step the reader needs to understand the result.
 - For private helpers, test behavior through public examples or local unit tests.
   A rustdoc example compiled as an external caller cannot directly access a private helper.
@@ -373,7 +374,7 @@ assert!("256".parse::<u8>().is_err());
 # }
 ```
 
-The leading `# ` markers above are rustdoc source syntax.
+The leading hash and space on hidden lines are rustdoc source syntax.
 Use plain Rust when writing a standalone example file.
 
 ### Choosing a fence
@@ -535,7 +536,7 @@ Avoid exhaustive file trees that duplicate the repository.
 A useful invariant names the rule, why it matters, and how to verify it.
 
 > **Deterministic job execution**
-> 
+>
 > The coordinator assigns each job a seed before it enters the worker queue.
 > Assigning seeds inside workers would make results depend on scheduling.
 > Run the same batch with one worker and four workers and compare results by job ID.
@@ -632,7 +633,7 @@ The style choices in this guide are local defaults.
 - [Intra-doc links](https://doc.rust-lang.org/rustdoc/write-documentation/linking-to-items-by-name.html), [doctests](https://doc.rust-lang.org/rustdoc/write-documentation/documentation-tests.html), and [lints](https://doc.rust-lang.org/rustdoc/lints.html) describe tooling behavior.
 - [Rust standard library safety comments](https://std-dev-guide.rust-lang.org/policy/safety-comments.html) explains how safety obligations and local justifications interact.
 - [`Vec`](https://doc.rust-lang.org/std/vec/struct.Vec.html#guarantees) distinguishes guarantees from changeable implementation details.
-- <a name="ref-regex-csv"></a>[`regex`](https://docs.rs/regex/latest/regex/) and [`csv`](https://docs.rs/csv/latest/csv/tutorial/) teach workflows inside rustdoc.
+- <a name="ref-regex-csv" id="ref-regex-csv"></a>[`regex`](https://docs.rs/regex/latest/regex/) and [`csv`](https://docs.rs/csv/latest/csv/tutorial/) teach workflows inside rustdoc. <!-- markdownlint-disable-line MD033 -->
 - [Tokio's receiver](https://docs.rs/tokio/latest/tokio/sync/mpsc/struct.Receiver.html#method.recv) and [Rayon's parallel iterators](https://docs.rs/rayon/latest/rayon/iter/trait.ParallelIterator.html#method.find_any) illustrate cancellation and ordering.
 - [Serde's serializer](https://docs.rs/serde/latest/serde/trait.Serializer.html) explains implementor responsibilities.
 - [`anyhow` source](https://docs.rs/anyhow/latest/src/anyhow/lib.rs.html) shows how hidden setup can focus an example.
