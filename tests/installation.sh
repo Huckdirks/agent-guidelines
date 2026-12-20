@@ -59,8 +59,9 @@ expect_status 2 "$checkout/install.sh" --repair
 expect_status 2 "$checkout/uninstall.sh" --repair --all
 expect_status 0 "$checkout/install.sh" codex
 expect_link "$codex"
-[ ! -e "$claude" ] && [ ! -e "$opencode" ] && [ ! -e "$gemini" ] ||
-    fail "Single-agent installation linked another agent"
+for instruction in "$claude" "$opencode" "$gemini"; do
+    expect_absent "$instruction"
+done
 cmp "$checkout/guides/rust-documentation.md" "$shared/guides/rust-documentation.md"
 expect_status 0 "$checkout/install.sh" --all
 for instruction in "$codex" "$claude" "$opencode" "$gemini"; do
@@ -73,8 +74,9 @@ expect_status 0 "$checkout/uninstall.sh" --all
 for instruction in "$codex" "$claude" "$opencode" "$gemini"; do
     expect_absent "$instruction"
 done
-[ -L "$shared" ] && [ -r "$shared/AGENTS.md" ] ||
+if [ ! -L "$shared" ] || [ ! -r "$shared/AGENTS.md" ]; then
     fail "Uninstallation should preserve the shared checkout"
+fi
 
 new_fixture conflicts
 codex="$test_home/.codex/AGENTS.md"
@@ -92,8 +94,9 @@ done
 expect_status 0 "$checkout/uninstall.sh" --all
 [ "$(cat "$codex")" = 'Keep my instructions' ]
 [ "$(readlink "$claude")" = "$test_home/missing" ]
-[ -d "$opencode" ] && [ -z "$(ls -A "$opencode")" ] ||
+if [ ! -d "$opencode" ] || [ -n "$(ls -A "$opencode")" ]; then
     fail "An existing instruction directory was modified"
+fi
 [ ! -L "$gemini" ]
 
 new_fixture move
@@ -122,7 +125,9 @@ expect_status 1 "$checkout/install.sh" --repair codex
 unlink "$shared"
 mkdir "$shared"
 expect_status 1 "$checkout/install.sh" --repair codex
-[ -d "$shared" ] && [ ! -L "$shared" ] || fail "An existing directory was replaced"
+if [ ! -d "$shared" ] || [ -L "$shared" ]; then
+    fail "An existing directory was replaced"
+fi
 rmdir "$shared"
 printf 'Keep my file\n' >"$shared"
 expect_status 1 "$checkout/install.sh" --repair codex
@@ -166,7 +171,8 @@ for instruction in "$custom_codex/AGENTS.md" "$custom_claude/CLAUDE.md" \
     "$custom_xdg/opencode/AGENTS.md" "$custom_gemini/.gemini/GEMINI.md"; do
     expect_absent "$instruction"
 done
-[ -f "$override" ] && [ -f "$shared/AGENTS.md" ] ||
+if [ ! -f "$override" ] || [ ! -f "$shared/AGENTS.md" ]; then
     fail "Uninstallation removed the override or shared instructions"
+fi
 
 printf '%s\n' 'Installer tests passed.'

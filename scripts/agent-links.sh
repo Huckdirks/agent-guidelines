@@ -45,8 +45,9 @@ shared_instructions="$shared_checkout/AGENTS.md"
 # Give every agent a stable guide path even if the checkout lives elsewhere.
 register_checkout() {
     checkout=$(CDPATH='' cd -P "$(dirname "$0")/.." && pwd -P) || exit 1
-    [ -r "$checkout/AGENTS.md" ] && [ -r "$checkout/guides/rust-documentation.md" ] ||
+    if [ ! -r "$checkout/AGENTS.md" ] || [ ! -r "$checkout/guides/rust-documentation.md" ]; then
         fail "Missing guidelines in $checkout"
+    fi
 
     if [ -d "$shared_checkout" ] &&
         [ "$(CDPATH='' cd -P "$shared_checkout" && pwd -P)" = "$checkout" ]; then
