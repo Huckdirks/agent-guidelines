@@ -31,8 +31,6 @@ cmp AGENTS.md "$HOME/.codex/AGENTS.md" &&
 Start a new session to use the instructions.
 The installer makes your checkout available at `~/.config/agent-guidelines`,
 creating a symlink if the checkout lives elsewhere.
-Keep the checkout in place so your agents can read both the shared instructions
-and the detailed guide.
 
 ## Choose an agent
 
@@ -76,6 +74,45 @@ Use the same destination settings you used for installation.
 The uninstaller removes agent instruction links that point to the shared
 `AGENTS.md` and keeps the shared checkout available.
 
+## Update or pin a version
+
+From the checkout on `main`, run `git pull --ff-only` to update all linked agents.
+Review changes to the instructions before updating, since they apply to all
+agents linked to this checkout.
+Start a new agent session to load the updated instructions.
+
+To pin the checkout to the initial release, fetch the tags and switch to
+`v0.1.0` once it is published.
+
+```sh
+git fetch --tags
+git switch --detach v0.1.0
+```
+
+Run `git switch main` to return to the moving branch.
+The links follow the checkout's contents through updates and version changes.
+See the [changelog](CHANGELOG.md) for changes in each release.
+
+## Troubleshooting
+
+If you moved the checkout and the shared link is dangling, run the following
+from the new location.
+
+```sh
+./install.sh --repair codex
+```
+
+Use the corresponding agent name or `--all`.
+Repair replaces a dangling shared symlink and reconnects any existing agent
+links that use it.
+If the shared path exists as a file, directory, or link to another live target,
+the installer preserves it and reports the conflict.
+
+If Codex reports a warning about `AGENTS.override.md`, review that file in
+`~/.codex` or your custom `CODEX_HOME`.
+Codex gives a nonempty global override precedence over the linked instructions.
+Keep the override if you still need it, or merge the relevant guidance into it.
+
 ## Rust documentation
 
 The [Rust documentation style guide](guides/rust-documentation.md) starts with
@@ -92,6 +129,15 @@ Put short defaults in `AGENTS.md` and keep rationale and worked examples in
 `guides/`.
 When changing an install command, try it with a temporary home directory.
 When changing examples or links, check the example and its rendered page.
+Run the installer and Rust documentation tests from the checkout.
+
+```sh
+sh tests/installation.sh
+sh tests/rust-documentation.sh
+```
+
+The Rust test requires Cargo and checks the worked example directly from the guide.
+AI assistance was used to draft the guidelines and implement the installer.
 
 ## License
 
