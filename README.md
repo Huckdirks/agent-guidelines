@@ -1,5 +1,9 @@
 # Agent Guidelines
 
+[![CI](https://github.com/Huckdirks/agent-guidelines/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/Huckdirks/agent-guidelines/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Huckdirks/agent-guidelines)](https://github.com/Huckdirks/agent-guidelines/releases/latest)
+[![License](https://img.shields.io/github/license/Huckdirks/agent-guidelines)](LICENSE)
+
 Agent Guidelines gives developers and teams a shared set of instructions for
 coding agents.
 The first guide covers writing and reviewing Rust documentation, from crate
