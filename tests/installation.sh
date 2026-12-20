@@ -62,7 +62,7 @@ expect_link "$codex"
 for instruction in "$claude" "$opencode" "$gemini"; do
     expect_absent "$instruction"
 done
-cmp "$checkout/guides/rust-documentation.md" "$shared/guides/rust-documentation.md"
+cmp "$checkout/guides/rust/rust-documentation.md" "$shared/guides/rust/rust-documentation.md"
 expect_status 0 "$checkout/install.sh" --all
 for instruction in "$codex" "$claude" "$opencode" "$gemini"; do
     expect_link "$instruction"
